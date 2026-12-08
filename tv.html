@@ -179,7 +179,7 @@ nav button:focus{outline-offset:-5px}
   <div id="sb">
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cerca per nome o genere" autocomplete="off"></label>
     <div class="chips" id="ch"></div>
-    <div class="hint">Frecce: muovi · OK: scegli · Giallo: preferito · Indietro: chiudi · <span id="kc"></span></div>
+    <div class="hint">Frecce o 2-4-6-8: muovi · OK o 5: scegli · Giallo: preferito · Indietro: chiudi · <span id="kc"></span></div>
   </div>
 </header>
 
@@ -611,16 +611,24 @@ function goBack(e){
   if(!$('#vbox').classList.contains('hide')){e.preventDefault();closeVideo();curTV=null;renderTV();return}
 }
 document.addEventListener('keydown',function(e){
-  var k=e.keyCode,a=document.activeElement,dirs={37:'left',38:'up',39:'right',40:'down'};
-  $('#kc').textContent='ultimo tasto: '+k;
+  var k=e.keyCode,a=document.activeElement,typing=(a===qin&&!qin.readOnly);
+  var dirs={37:'left',38:'up',39:'right',40:'down',50:'up',98:'up',52:'left',100:'left',54:'right',102:'right',56:'down',104:'down'};
+  var isNum=(k>=48&&k<=57)||(k>=96&&k<=105);
+  $('#kc').textContent='ultimo tasto: '+k+(e.key?' ('+e.key+')':'');
+  if(typing&&isNum)return;
   if(dirs[k]){
-    if(a&&a.id==='vol'&&(k===37||k===39))return;
-    if(a===qin&&!qin.readOnly&&(k===37||k===39))return;
-    e.preventDefault();move(dirs[k]);return;
+    var d=dirs[k];
+    if(a&&a.id==='vol'&&(d==='left'||d==='right')){
+      if(isNum){e.preventDefault();a.value=Math.max(0,Math.min(1,parseFloat(a.value)+(d==='left'?-0.1:0.1)));a.dispatchEvent(new Event('input'))}
+      return;
+    }
+    if(typing&&(k===37||k===39))return;
+    e.preventDefault();move(d);return;
   }
-  if(k===13){
+  if(k===13||k===53||k===101){
     if(a===qin){e.preventDefault();if(qin.readOnly)openQ();else qin.blur();return}
     if(a&&a.getAttribute&&a.getAttribute('role')==='button'){e.preventDefault();a.click()}
+    else if((k===53||k===101)&&a&&(a.tagName==='BUTTON'||a.tagName==='A')){e.preventDefault();a.click()}
     return;
   }
   if(k===461||k===27||k===10009){goBack(e);return}
