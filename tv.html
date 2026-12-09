@@ -181,6 +181,26 @@ header{padding:8px 24px 6px}
 main{padding:14px 24px 40px}
 #vm{display:none}
 .bt small{font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:none;margin-left:2px}
+
+/* ===== scheda Radio TV ridisegnata: player grande + riga di riquadri piccoli ===== */
+#vt{padding-top:6px}
+#vbox{margin:0 auto 6px;width:760px;max-width:100%}
+#vbox .bar{padding:8px 8px 8px 16px}
+#vbox .bar b{font-size:20px}
+.bb{display:flex;align-items:center}
+#vo{width:60px;height:52px;padding:0;margin-right:10px}
+#vo svg{margin-right:0;width:26px;height:26px}
+#vq{display:none!important}
+#tvg{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:14px 8px 16px}
+#tvg::-webkit-scrollbar{display:none}
+body.tvmode header{display:none}
+body.tvmode{overflow:hidden}
+#tvg{position:relative}
+body.tvmode main{padding:10px 24px 6px}
+#tvg .st{flex:none;width:104px;margin-right:12px;padding:6px 5px 8px}
+#tvg .st .logo{font-size:28px}
+#tvg .st .nm{font-size:12px;margin-top:6px}
+#tvg .st .sub{display:none}
 </style>
 </head>
 <body>
@@ -205,10 +225,10 @@ main{padding:14px 24px 40px}
   <section id="vr"><div id="list"><div class="empty">Avvio dell'app…<br>Se questo messaggio non sparisce, il browser non sta eseguendo l'app.</div></div></section>
   <section id="vt" class="hide">
     <div id="vbox" class="vid hide">
-      <video id="vid" controls playsinline></video>
+      <video id="vid" playsinline></video>
       <div id="vmsg" class="vm hide"></div>
-      <div class="bar"><b id="vn"></b><button id="vdots" aria-label="Altre opzioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div>
-      <div class="acts"><button id="vq" class="btn s">Qualità: Auto</button><button id="vo" class="btn s"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Schermo intero</button></div>
+      <div class="bar"><b id="vn"></b><div class="bb"><button id="vo" class="btn s" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="vdots" aria-label="Altre opzioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div></div>
+      <button id="vq" class="btn s" style="display:none">Qualità: Auto</button>
     </div>
     <div id="tvg"></div>
   </section>
@@ -446,7 +466,7 @@ $('#ve').onclick=()=>{
   LS.set('tvurl',urls);watch(t);
 };
 function vmsg(t){const m=$('#vmsg');m.textContent=t;m.classList.toggle('hide',!t)}
-const QN=['Auto','Bassa','Media','Alta'];let qi=LS.get('q',0);
+const QN=['Auto','Bassa','Media','Alta'];let qi=0;
 function applyQ(){
   if(!hls||!hls.levels||!hls.levels.length)return;
   const idx=hls.levels.map((l,i)=>i).sort((a,b)=>hls.levels[a].bitrate-hls.levels[b].bitrate),n=idx.length,q=QN[qi];
@@ -471,7 +491,7 @@ function watch(t){
       vid.src=u;vid.onerror=bad;vid.play().catch(()=>{});
     }else bad();
   }
-  renderTV();scrollTo({top:0,behavior:'smooth'});
+  renderTV();layoutTV();scrollTo({top:0,behavior:'smooth'});
 }
 function pauseVideo(){if(!vid.paused)vid.pause()}
 function closeVideo(keep){
@@ -485,11 +505,12 @@ vid.addEventListener('play',()=>audio.pause());
 /* Schede */
 document.querySelector('nav').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  tab=b.dataset.t;q='';$('#q').value='';
+  var prevTab=tab;tab=b.dataset.t;q='';$('#q').value='';
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   $('#vt').classList.toggle('hide',tab!=='tv');$('#vr').classList.toggle('hide',tab==='tv');
-  $('#sb').classList.toggle('hide',tab==='tv');
-  shown=60;if(tab==='tv')renderTV();else render();
+  $('#sb').classList.toggle('hide',tab==='tv');document.body.classList.toggle('tvmode',tab==='tv');
+  shown=60;if(prevTab==='tv'&&tab!=='tv'){closeVideo();curTV=null}
+  if(tab==='tv'){renderTV();if(!curTV){var t0=TV.filter(function(x){return x.id==='r101'})[0];if(t0)watch(t0)}else layoutTV()}else render();
   scrollTo(0,0);
 };
 
@@ -592,17 +613,26 @@ function focusables(){
 function focusEl(e){
   e.focus({preventScroll:true});
   if(!e.closest('#pl')&&!e.closest('#sh')&&!e.closest('#sh2')&&!e.closest('#stick')){
-    lastC=e;
-    try{e.scrollIntoView({block:'center',inline:'center'})}catch(x){e.scrollIntoView()}
+    lastC=e;if(e.closest('#tvg'))lastTV=e;
+    try{e.scrollIntoView({block:(e.closest('#tvg')?'nearest':'center'),inline:'center'})}catch(x){e.scrollIntoView()}
   }
 }
+var lastTV=null;
 function move(dir){
   var list=focusables(),cur=document.activeElement;
+  if(cur&&cur.closest&&scopeEl()===document){
+    if(dir==='up'&&cur.closest('#tvg')){var vo=$('#vo');if(vo&&vo.getBoundingClientRect().width>0){focusEl(vo);return}}
+    if(dir==='down'&&tab==='tv'&&cur.closest('#stick')){var ct=document.querySelector('#tvg .st.cur .go');if(ct){focusEl(ct);return}}
+    if(dir==='down'&&(cur.id==='vo'||cur.id==='vdots')){
+      var t=document.querySelector('#tvg .st.cur .go')||list.filter(function(e){return e.closest('#tvg')})[0];
+      if(t){focusEl(t);return}
+    }
+  }
   if(!cur||list.indexOf(cur)<0){
     var f=(lastC&&list.indexOf(lastC)>=0)?lastC:(list.filter(function(e){return e.matches('.st .go')})[0]||list[0]);
     if(f)focusEl(f);return;
   }
-  var a=cur.getBoundingClientRect(),ax=(a.left+a.right)/2,ay=(a.top+a.bottom)/2,best=null,bs=1e12;
+  var a=cur.getBoundingClientRect(),ax=(a.left+a.right)/2,ay=(a.top+a.bottom)/2,best=null,bs=1e12,bestO=null,bo=1e12;
   list.forEach(function(e){
     if(e===cur)return;
     var r=e.getBoundingClientRect(),dx=(r.left+r.right)/2-ax,dy=(r.top+r.bottom)/2-ay,p,o;
@@ -611,14 +641,16 @@ function move(dir){
     else if(dir==='down'){if(dy<=2)return;p=dy;o=Math.abs(dx)}
     else{if(dy>=-2)return;p=-dy;o=Math.abs(dx)}
     var sc=p+o*3;if(sc<bs){bs=sc;best=e}
+    var ov=(dir==='left'||dir==='right')?(r.top<a.bottom&&r.bottom>a.top):(r.left<a.right&&r.right>a.left);
+    if(ov&&p<bo){bo=p;bestO=e}
   });
-  if(best)focusEl(best);
+  if(bestO)focusEl(bestO);else if(best)focusEl(best);
 }
 function goBack(e){
   if($('#sh').classList.contains('show')){$('#sh').classList.remove('show');e.preventDefault();return}
   if($('#sh2').classList.contains('show')){$('#sh2').classList.remove('show');e.preventDefault();return}
   if($('#pl').classList.contains('open')){e.preventDefault();history.back();return}
-  if(!$('#vbox').classList.contains('hide')){e.preventDefault();closeVideo();curTV=null;renderTV();return}
+  if(tab==='tv'){e.preventDefault();var rb=document.querySelector('#stick nav button[data-t=radio]');if(rb){rb.click();rb.focus({preventScroll:true})}return}
 }
 document.addEventListener('keydown',function(e){
   var k=e.keyCode,a=document.activeElement,typing=(a===qin&&!qin.readOnly);
@@ -651,6 +683,31 @@ document.addEventListener('keydown',function(e){
   }
 });
 pfavUpd();
+
+/* scheda Radio TV: dimensione del player in base allo schermo e focus che resta sul canale */
+function layoutTV(){
+  if(tab!=='tv')return;
+  var z=parseFloat(document.body.style.zoom)||1;
+  var stickB=$('#stick').getBoundingClientRect().bottom/z;
+  var rowH=($('#tvg').getBoundingClientRect().height/z)||170;
+  var vb=$('#vbox').getBoundingClientRect().height/z,vi=$('#vid').getBoundingClientRect().height/z;
+  var parts=(vb&&vi&&vb>vi)?(vb-vi):64;
+  var availH=window.innerHeight/z-stickB-parts-rowH-52;
+  var maxW=window.innerWidth/z-48;
+  var vw=Math.max(360,Math.min(maxW,availH*16/9));
+  $('#vbox').style.width=Math.round(vw)+'px';
+  $('#vid').style.height=Math.round(vw*9/16)+'px';
+  var cc=document.querySelector('#tvg .st.cur'),g=$('#tvg');
+  if(cc&&g)g.scrollLeft=Math.max(0,cc.offsetLeft-(g.clientWidth-cc.offsetWidth)/2);
+}
+var _vmsg=vmsg;vmsg=function(t){_vmsg(t);layoutTV()};
+addEventListener('resize',layoutTV);
+var _renderTV=renderTV;
+renderTV=function(){
+  var a=document.activeElement,st=a&&a.closest?a.closest('#tvg .st'):null,id=st?st.getAttribute('data-id'):null;
+  _renderTV();
+  if(id){var n=document.querySelector('#tvg .st[data-id="'+id+'"] .go');if(n)n.focus({preventScroll:true})}
+};
 
 load();
 </script>
