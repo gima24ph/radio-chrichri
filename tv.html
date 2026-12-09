@@ -190,7 +190,6 @@ main{padding:14px 24px 40px}
 .bb{display:flex;align-items:center}
 #vo{width:60px;height:52px;padding:0;margin-right:10px}
 #vo svg{margin-right:0;width:26px;height:26px}
-#vq{display:none!important}
 #tvg{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:14px 8px 16px}
 #tvg::-webkit-scrollbar{display:none}
 body.tvmode header{display:none}
@@ -201,6 +200,19 @@ body.tvmode main{padding:10px 24px 6px}
 #tvg .st .logo{font-size:28px}
 #tvg .st .nm{font-size:12px;margin-top:6px}
 #tvg .st .sub{display:none}
+
+/* legenda tasti */
+.legend{display:flex;flex-wrap:wrap;align-items:center;padding:8px 2px 0;font-size:14px;color:var(--mute)}
+.legend .it{display:inline-flex;align-items:center;margin-right:24px}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:#2a2d33;border:1px solid #5a5f69;color:#fff;font-size:12px;font-weight:800;margin-right:8px}
+.key svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key.rd{border-radius:50%;min-width:30px;width:30px;height:30px;padding:0}
+.key.y{background:#ffd60a;border-color:#ffd60a;min-width:36px}
+#kc{display:none}
+#vx{display:none}
+/* pulsante Avvia sul video */
+#vbox #vplay{position:absolute;left:50%;top:50%;margin:-42px 0 0 -42px;width:84px;height:84px;border-radius:50%;background:var(--tv);display:grid;place-items:center;z-index:3}
+#vplay svg{width:44px;height:44px;fill:#fff}
 </style>
 </head>
 <body>
@@ -211,13 +223,20 @@ body.tvmode main{padding:10px 24px 6px}
   <button data-t="radio" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5"/><circle cx="9" cy="14" r="2.500"/><path d="M15 12h3M15 16h3"/></svg>Radio</button>
   <button data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 21.350l-1.450-1.320C5.400 15.360 2 12.280 2 8.500 2 5.420 4.420 3 7.500 3c1.740 0 3.410.81 4.500 2.090C13.090 3.810 14.760 3 16.500 3 19.580 3 22 5.420 22 8.500c0 3.780-3.400 6.860-8.550 11.540z"/></svg>Preferiti</button>
   <button data-t="tv"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 3l3 3 3-3M8 21h8"/></svg>Radio TV</button>
-</nav></div>
+</nav>
+<div class="legend">
+  <span class="it"><span class="key rd"><svg viewBox="0 0 24 24"><path d="M12 3l-4 4h8zM12 21l-4-4h8zM3 12l4-4v8zM21 12l-4-4v8z" fill="#fff" stroke="none"/></svg></span>Muovi · 2 4 6 8</span>
+  <span class="it"><span class="key rd">OK</span>Scegli · 5</span>
+  <span class="it"><span class="key"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/></svg></span>Indietro</span>
+  <span class="it"><span class="key">1</span>Schede</span>
+  <span class="it"><span class="key y"></span>Preferito</span>
+  <span id="kc"></span>
+</div></div>
 <header>
   
   <div id="sb">
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cerca per nome o genere" autocomplete="off"></label>
     <div class="chips" id="ch"></div>
-    <div class="hint">Frecce o 2-4-6-8: muovi · OK o 5: scegli · 1: vai alle schede · Giallo: preferito · Indietro: chiudi · <span id="kc"></span></div>
   </div>
 </header>
 
@@ -227,8 +246,7 @@ body.tvmode main{padding:10px 24px 6px}
     <div id="vbox" class="vid hide">
       <video id="vid" playsinline></video>
       <div id="vmsg" class="vm hide"></div>
-      <div class="bar"><b id="vn"></b><div class="bb"><button id="vo" class="btn s" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="vdots" aria-label="Altre opzioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div></div>
-      <button id="vq" class="btn s" style="display:none">Qualità: Auto</button>
+      <div class="bar"><b id="vn"></b><div class="bb"><button id="vplay" class="hide" aria-label="Avvia il video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button id="vo" class="btn s" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="vdots" aria-label="Altre opzioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div></div>
     </div>
     <div id="tvg"></div>
   </section>
@@ -262,6 +280,7 @@ body.tvmode main{padding:10px 24px 6px}
 <div id="sh2"><div><p>Opzioni video</p>
   <a id="vs" target="_blank" rel="noopener">Guarda sul sito ufficiale</a>
   <button id="ve">Imposta flusso .m3u8</button>
+  <button id="vq">Qualità video: Auto</button>
   <button id="vx">Chiudi video</button>
   <button class="x">Annulla</button></div></div>
 
@@ -466,18 +485,25 @@ $('#ve').onclick=()=>{
   LS.set('tvurl',urls);watch(t);
 };
 function vmsg(t){const m=$('#vmsg');m.textContent=t;m.classList.toggle('hide',!t)}
-const QN=['Auto','Bassa','Media','Alta'];let qi=0;
+const QN=['Auto','Bassa','Media','Alta'];let qi=LS.get('q',0);if(!(qi>=0&&qi<4))qi=0;
 function applyQ(){
   if(!hls||!hls.levels||!hls.levels.length)return;
   const idx=hls.levels.map((l,i)=>i).sort((a,b)=>hls.levels[a].bitrate-hls.levels[b].bitrate),n=idx.length,q=QN[qi];
   hls.currentLevel=q==='Auto'?-1:q==='Bassa'?idx[0]:q==='Alta'?idx[n-1]:idx[Math.floor((n-1)/2)];
 }
-$('#vq').onclick=()=>{qi=(qi+1)%QN.length;LS.set('q',qi);$('#vq').textContent='Qualità: '+QN[qi];applyQ()};
+$('#vq').onclick=()=>{qi=(qi+1)%QN.length;LS.set('q',qi);$('#vq').textContent='Qualità video: '+QN[qi];applyQ()};
+function showPlay(){
+  var b=$('#vplay');if(tab!=='tv'||!vid.paused)return;
+  b.classList.remove('hide');
+  if(!document.activeElement||document.activeElement===document.body){try{b.focus({preventScroll:true})}catch(e){}}
+}
+$('#vplay').onclick=function(){vid.play().then(function(){$('#vplay').classList.add('hide')}).catch(function(){})};
+vid.addEventListener('playing',function(){$('#vplay').classList.add('hide')});
 function watch(t){
-  audio.pause();closeVideo(true);curTV=t;
+  audio.pause();closeVideo(true);curTV=t;$('#vplay').classList.add('hide');
   const u=tvUrl(t);
   $('#vbox').classList.remove('hide');$('#vn').textContent=t.n;
-  $('#vs').href=t.site;$('#vq').textContent='Qualità: '+QN[qi];$('#vq').classList.toggle('hide',!tvUrl(t));$('#vo').classList.toggle('hide',!tvUrl(t));$('#ve').textContent=u?'Cambia flusso':'Imposta flusso .m3u8';
+  $('#vs').href=t.site;$('#vq').textContent='Qualità video: '+QN[qi];$('#vq').classList.toggle('hide',!tvUrl(t));$('#vo').classList.toggle('hide',!tvUrl(t));$('#ve').textContent=u?'Cambia flusso':'Imposta flusso .m3u8';
   vid.classList.toggle('hide',!u);
   const bad=()=>vmsg('Il video non parte. Usa "Guarda sul sito ufficiale" per questa emittente.');
   if(!u)vmsg('Per questa emittente non c\'è ancora un flusso. Usa il sito ufficiale oppure imposta un indirizzo .m3u8.');
@@ -486,9 +512,9 @@ function watch(t){
     if(window.Hls&&Hls.isSupported()){
       hls=new Hls({capLevelToPlayerSize:true,maxBufferLength:40,backBufferLength:20});hls.loadSource(u);hls.attachMedia(vid);
       hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){bad();hls.destroy();hls=null}});
-      hls.on(Hls.Events.MANIFEST_PARSED,()=>{applyQ();vid.play().catch(()=>{})});
+      hls.on(Hls.Events.MANIFEST_PARSED,()=>{applyQ();vid.play().catch(showPlay)});
     }else if(vid.canPlayType('application/vnd.apple.mpegurl')){
-      vid.src=u;vid.onerror=bad;vid.play().catch(()=>{});
+      vid.src=u;vid.onerror=bad;vid.play().catch(showPlay);
     }else bad();
   }
   renderTV();layoutTV();scrollTo({top:0,behavior:'smooth'});
@@ -557,7 +583,7 @@ syncPage();hdr();
 
 /* Menu opzioni del video */
 $('#vdots').onclick=()=>$('#sh2').classList.add('show');
-$('#sh2').onclick=e=>{if(e.target.id==='sh2'||e.target.closest('a')||e.target.closest('button'))$('#sh2').classList.remove('show')};
+$('#sh2').onclick=e=>{if(e.target.closest('#vq'))return;if(e.target.id==='sh2'||e.target.closest('a')||e.target.closest('button'))$('#sh2').classList.remove('show')};
 
 /* ===== VERSIONE TV ===== */
 (function(){
@@ -590,7 +616,7 @@ render=function(){
 };
 
 /* navigazione con le frecce del telecomando */
-var FOC='nav button,#cas,#vm,#q,.chip,.st .go,.more,#vdots,#vq,#vo,#pb,#pp,#pfav,#vol,#tm,#rt,.empty button,#sh button,#sh2 a,#sh2 button';
+var FOC='#vplay,nav button,#cas,#vm,#q,.chip,.st .go,.more,#vdots,#vq,#vo,#pb,#pp,#pfav,#vol,#tm,#rt,.empty button,#sh button,#sh2 a,#sh2 button';
 var lastC=null;
 function scopeEl(){
   var a=$('#sh'),b=$('#sh2'),c=$('#pl');
@@ -692,7 +718,7 @@ function layoutTV(){
   var rowH=($('#tvg').getBoundingClientRect().height/z)||170;
   var vb=$('#vbox').getBoundingClientRect().height/z,vi=$('#vid').getBoundingClientRect().height/z;
   var parts=(vb&&vi&&vb>vi)?(vb-vi):64;
-  var availH=window.innerHeight/z-stickB-parts-rowH-52;
+  var availH=window.innerHeight/z-stickB-parts-rowH-64;
   var maxW=window.innerWidth/z-48;
   var vw=Math.max(360,Math.min(maxW,availH*16/9));
   $('#vbox').style.width=Math.round(vw)+'px';
@@ -709,6 +735,7 @@ renderTV=function(){
   if(id){var n=document.querySelector('#tvg .st[data-id="'+id+'"] .go');if(n)n.focus({preventScroll:true})}
 };
 
+document.querySelector('#stick nav button[data-t=tv]').click();
 load();
 </script>
 </body>
