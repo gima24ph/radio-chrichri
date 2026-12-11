@@ -201,60 +201,55 @@ body.tvmode main{padding:10px 24px 6px}
 #tvg .st .nm{font-size:12px;margin-top:6px}
 #tvg .st .sub{display:none}
 
-/* legenda tasti */
+/* ===== ritocchi finali ===== */
+.heart{display:none!important}
+#vx{display:none}
+#stick{padding:8px 24px 6px}
+.brand{padding:6px 16px}
+#cas,#cas svg{width:56px;height:38px}
 .legend{display:flex;flex-wrap:wrap;align-items:center;padding:8px 2px 0;font-size:14px;color:var(--mute)}
 .legend .it{display:inline-flex;align-items:center;margin-right:24px}
 .key{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:#2a2d33;border:1px solid #5a5f69;color:#fff;font-size:12px;font-weight:800;margin-right:8px}
 .key svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .key.rd{border-radius:50%;min-width:30px;width:30px;height:30px;padding:0}
-.key.y{background:#ffd60a;border-color:#ffd60a;min-width:36px}
-#vid{pointer-events:none}
 #kc{display:inline-block;margin-left:auto;color:#ffd60a;font-size:13px;font-weight:700}
-#vx{display:none}
-/* pulsante Avvia sul video */
-#vbox #vplay{position:absolute;left:50%;top:50%;margin:-42px 0 0 -42px;width:84px;height:84px;border-radius:50%;background:var(--tv);display:grid;place-items:center;z-index:3}
-#vplay svg{width:44px;height:44px;fill:#fff}
-
-/* riquadro bianco di selezione (non dipende dal focus del browser) */
-.kf{outline:5px solid #fff;outline-offset:3px}
-.st .go.kf{outline:none}
-.st.kf{transform:scale(1.04);z-index:2}
-#tvg .st.kf{transform:scale(1.06)}
-nav button.kf{outline-offset:-5px}
+/* scheda Radio TV: canali in colonna a sinistra, player grande a destra */
+body.tvmode #vt{display:flex;align-items:flex-start;padding-top:0}
+#tvg{order:-1;display:block;flex:none;width:128px;overflow-x:hidden;overflow-y:auto;padding:10px 12px 10px 6px}
+#tvg .st{display:block;width:100%;margin:0 0 12px 0;padding:6px 6px 8px}
+#vbox{margin:0 auto;max-width:none}
 </style>
 </head>
-<body class="tvmode">
+<body>
 <div id="stick"><div class="hd"><div class="brand">
     <div class="bt"><span>Radio</span><button id="cas" aria-label="Apri il player"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1.5" y="1.5" width="57" height="37" rx="5" fill="#2a2d33" stroke="#f2f2ee" stroke-width="2"/><rect x="7" y="5" width="46" height="13" rx="2" fill="#f2f2ee"/><rect x="11" y="9" width="22" height="2.4" rx="1.2" fill="#d9480f"/><rect x="11" y="13" width="14" height="2" rx="1" fill="#9a9da5"/><rect x="13" y="22" width="34" height="13" rx="6.5" fill="#101114" stroke="#9a9da5"/><g class="reel" style="transform-origin:22px 28.5px"><circle cx="22" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M22 24v9M18.1 26.2l7.8 4.6M25.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g><g class="reel" style="transform-origin:38px 28.5px"><circle cx="38" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M38 24v9M34.1 26.2l7.8 4.6M41.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g></svg></button><span>Chri Chri</span><small>(web tv version)</small></div>
   </div><button id="vm" class="vbtn"></button></div>
 <nav>
-  <button data-t="radio"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5"/><circle cx="9" cy="14" r="2.500"/><path d="M15 12h3M15 16h3"/></svg>Radio</button>
-  <button data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 21.350l-1.450-1.320C5.400 15.360 2 12.280 2 8.500 2 5.420 4.420 3 7.500 3c1.740 0 3.410.81 4.500 2.090C13.090 3.810 14.760 3 16.500 3 19.580 3 22 5.420 22 8.500c0 3.780-3.400 6.860-8.550 11.540z"/></svg>Preferiti</button>
-  <button data-t="tv" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 3l3 3 3-3M8 21h8"/></svg>Radio TV</button>
+  <button data-t="radio" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5"/><circle cx="9" cy="14" r="2.500"/><path d="M15 12h3M15 16h3"/></svg>Radio</button>
+  <button data-t="tv"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 3l3 3 3-3M8 21h8"/></svg>Radio TV</button>
 </nav>
 <div class="legend">
   <span class="it"><span class="key rd"><svg viewBox="0 0 24 24"><path d="M12 3l-4 4h8zM12 21l-4-4h8zM3 12l4-4v8zM21 12l-4-4v8z" fill="#fff" stroke="none"/></svg></span>Muovi · 2 4 6 8</span>
   <span class="it"><span class="key rd">OK</span>Scegli · 5</span>
   <span class="it"><span class="key"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/></svg></span>Indietro</span>
   <span class="it"><span class="key">1</span>Schede</span>
-  <span class="it"><span class="key y"></span>Preferito</span>
   <span id="kc"></span>
 </div></div>
 <header>
   
-  <div id="sb" class="hide">
+  <div id="sb">
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cerca per nome o genere" autocomplete="off"></label>
     <div class="chips" id="ch"></div>
   </div>
 </header>
 
 <main>
-  <section id="vr" class="hide"><div id="list"><div class="empty">Avvio dell'app…<br>Se questo messaggio non sparisce, il browser non sta eseguendo l'app.</div></div></section>
-  <section id="vt">
+  <section id="vr"><div id="list"><div class="empty">Avvio dell'app…<br>Se questo messaggio non sparisce, il browser non sta eseguendo l'app.</div></div></section>
+  <section id="vt" class="hide">
     <div id="vbox" class="vid hide">
-      <video id="vid" playsinline tabindex="-1"></video>
+      <video id="vid" playsinline></video>
       <div id="vmsg" class="vm hide"></div>
-      <div class="bar"><b id="vn"></b><div class="bb"><button id="vplay" class="hide" aria-label="Avvia il video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button id="vo" class="btn s" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="vdots" aria-label="Altre opzioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div></div>
+      <div class="bar"><b id="vn"></b><div class="bb"><button id="vo" class="btn s" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="vdots" aria-label="Altre opzioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button></div></div>
     </div>
     <div id="tvg"></div>
   </section>
@@ -272,7 +267,7 @@ nav button.kf{outline-offset:-5px}
     <input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
     <button id="tm" aria-label="Timer di spegnimento"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="tt">Timer</span></button>
   </div>
-    <button id="pfav" class="pfav">♡ Aggiungi ai preferiti</button>
+    <button id="pfav" class="pfav" style="display:none"></button>
     <div class="bigcas"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1.5" y="1.5" width="57" height="37" rx="5" fill="#2a2d33" stroke="#f2f2ee" stroke-width="2"/><rect x="7" y="5" width="46" height="13" rx="2" fill="#f2f2ee"/><rect x="11" y="9" width="22" height="2.4" rx="1.2" fill="#d9480f"/><rect x="11" y="13" width="14" height="2" rx="1" fill="#9a9da5"/><rect x="13" y="22" width="34" height="13" rx="6.5" fill="#101114" stroke="#9a9da5"/><g class="reel" style="transform-origin:22px 28.5px"><circle cx="22" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M22 24v9M18.1 26.2l7.8 4.6M25.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g><g class="reel" style="transform-origin:38px 28.5px"><circle cx="38" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M38 24v9M34.1 26.2l7.8 4.6M41.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g></svg></div>
   </div>
 </div>
@@ -311,7 +306,7 @@ $('#man').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringi
 /* Stato */
 const MIRRORS=['https://de1.api.radio-browser.info','https://fi1.api.radio-browser.info','https://at1.api.radio-browser.info'];
 const GENRES=[['Tutte',''],['Pop','pop'],['Rock','rock'],['News','news|notizie|talk|info'],['Italiana','ital'],['Dance','dance|electro|house|techno']];
-let all=[],favs=LS.get('fav',{}),cur=null,tab='tv',genre='',q='',shown=60;
+let all=[],favs=LS.get('fav',{}),cur=null,tab='radio',genre='',q='',shown=60;
 const audio=new Audio();audio.preload='none';
 const vid=$('#vid');let hls=null,sleepAt=0,sleepIv=null;
 
@@ -500,35 +495,8 @@ function applyQ(){
   hls.currentLevel=q==='Auto'?-1:q==='Bassa'?idx[0]:q==='Alta'?idx[n-1]:idx[Math.floor((n-1)/2)];
 }
 $('#vq').onclick=()=>{qi=(qi+1)%QN.length;LS.set('q',qi);$('#vq').textContent='Qualità video: '+QN[qi];applyQ()};
-function showPlay(){
-  var b=$('#vplay');if(tab!=='tv'||!vid.paused)return;
-  b.classList.remove('hide');
-  if(true){try{b.focus({preventScroll:true})}catch(e){}setKF(b);}
-}
-function startStream(){
-  var t=curTV;if(!t)return;var u=tvUrl(t);if(!u)return;
-  closeVideo(true);vmsg('');
-  $('#vplay').classList.add('hide');
-  const bad=()=>{vmsg('Il video non parte. Usa "Guarda sul sito ufficiale" per questa emittente.');$('#vplay').classList.remove('hide')};
-  if(window.Hls&&Hls.isSupported()){
-    hls=new Hls({capLevelToPlayerSize:true,maxBufferLength:40,backBufferLength:20});hls.loadSource(u);hls.attachMedia(vid);
-    hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){bad();hls.destroy();hls=null}});
-    hls.on(Hls.Events.MANIFEST_PARSED,()=>{applyQ();vid.play().catch(showPlay)});
-  }else if(vid.canPlayType('application/vnd.apple.mpegurl')){
-    vid.src=u;vid.onerror=bad;vid.play().catch(showPlay);
-  }else bad();
-  layoutTV();
-}
-$('#vplay').onclick=startStream;
-vid.addEventListener('playing',function(){
-  $('#vplay').classList.add('hide');
-  try{vid.blur()}catch(e){}try{window.focus()}catch(e){}
-  var ct=document.querySelector('#tvg .st.cur .go');
-  if(ct&&(!kfEl||!document.body.contains(kfEl)))setKF(ct);
-  dbg('video partito');
-});
 function watch(t){
-  audio.pause();closeVideo(true);curTV=t;$('#vplay').classList.add('hide');
+  audio.pause();closeVideo(true);curTV=t;
   const u=tvUrl(t);
   $('#vbox').classList.remove('hide');$('#vn').textContent=t.n;
   $('#vs').href=t.site;$('#vq').textContent='Qualità video: '+QN[qi];$('#vq').classList.toggle('hide',!tvUrl(t));$('#vo').classList.toggle('hide',!tvUrl(t));$('#ve').textContent=u?'Cambia flusso':'Imposta flusso .m3u8';
@@ -536,10 +504,16 @@ function watch(t){
   const bad=()=>vmsg('Il video non parte. Usa "Guarda sul sito ufficiale" per questa emittente.');
   if(!u)vmsg('Per questa emittente non c\'è ancora un flusso. Usa il sito ufficiale oppure imposta un indirizzo .m3u8.');
   else{
-    vmsg('');$('#vplay').classList.remove('hide');
+    vmsg('');
+    if(window.Hls&&Hls.isSupported()){
+      hls=new Hls({capLevelToPlayerSize:true,maxBufferLength:40,backBufferLength:20});hls.loadSource(u);hls.attachMedia(vid);
+      hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){bad();hls.destroy();hls=null}});
+      hls.on(Hls.Events.MANIFEST_PARSED,()=>{applyQ();vid.play().catch(()=>{})});
+    }else if(vid.canPlayType('application/vnd.apple.mpegurl')){
+      vid.src=u;vid.onerror=bad;vid.play().catch(()=>{});
+    }else bad();
   }
   renderTV();layoutTV();scrollTo({top:0,behavior:'smooth'});
-  if(u){var pb=$('#vplay');try{pb.focus({preventScroll:true})}catch(e){}setKF(pb)}
 }
 function pauseVideo(){if(!vid.paused)vid.pause()}
 function closeVideo(keep){
@@ -586,7 +560,18 @@ $('#vo').onclick=()=>{
 function unlockOr(){
   if(!(document.fullscreenElement||document.webkitFullscreenElement)){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}}
 }
-document.addEventListener('fullscreenchange',unlockOr);document.addEventListener('webkitfullscreenchange',unlockOr);
+function afterFs(){
+  unlockOr();
+  if(document.fullscreenElement||document.webkitFullscreenElement)return;
+  [100,400,900].forEach(function(ms){setTimeout(function(){
+    try{vid.blur()}catch(e){}
+    try{window.focus()}catch(e){}
+    var t=document.querySelector('#tvg .st.cur .go')||$('#vo');
+    if(t&&tab==='tv')focusEl(t);
+  },ms)});
+}
+document.addEventListener('fullscreenchange',afterFs);document.addEventListener('webkitfullscreenchange',afterFs);
+vid.addEventListener('webkitendfullscreen',afterFs);
 
 /* Tasto torna su */
 function placeTop(){const nv=document.querySelector('nav');$('#top').style.bottom=(nv.offsetHeight+14)+'px'}
@@ -635,22 +620,12 @@ var _render=render;
 render=function(){
   var a=document.activeElement,st=a&&a.closest?a.closest('.st'):null,id=st?st.getAttribute('data-id'):null;
   _render();
-  if(id){var n=document.querySelector('#list .st[data-id="'+id.replace(/"/g,'')+'"] .go');if(n){n.focus({preventScroll:true});setKF(n)}}
+  if(id){var n=document.querySelector('#list .st[data-id="'+id.replace(/"/g,'')+'"] .go');if(n)n.focus({preventScroll:true})}
 };
 
 /* navigazione con le frecce del telecomando */
-var FOC='#vplay,nav button,#cas,#vm,#q,.chip,.st .go,.more,#vdots,#vq,#vo,#pb,#pp,#pfav,#vol,#tm,#rt,.empty button,#sh button,#sh2 a,#sh2 button';
-var lastC=null,kfEl=null;
-function setKF(e){
-  if(kfEl){kfEl.classList.remove('kf');var os=kfEl.closest?kfEl.closest('.st'):null;if(os)os.classList.remove('kf')}
-  kfEl=e;
-  if(e){e.classList.add('kf');var st=e.closest?e.closest('.st'):null;if(st)st.classList.add('kf')}
-}
-function curEl(){
-  var a=document.activeElement;
-  if(a&&a!==document.body&&a!==document.documentElement&&a.tagName!=='VIDEO')return a;
-  return (kfEl&&document.body.contains(kfEl))?kfEl:null;
-}
+var FOC='nav button,#cas,#vm,#q,.chip,.st .go,.more,#vdots,#vq,#vo,#pb,#pp,#pfav,#vol,#tm,#rt,.empty button,#sh button,#sh2 a,#sh2 button';
+var lastC=null;
 function scopeEl(){
   var a=$('#sh'),b=$('#sh2'),c=$('#pl');
   if(a.classList.contains('show'))return a;
@@ -670,9 +645,7 @@ function focusables(){
   });
 }
 function focusEl(e){
-  try{e.focus({preventScroll:true})}catch(x){}
-  try{window.focus()}catch(x){}
-  setKF(e);
+  e.focus({preventScroll:true});
   if(!e.closest('#pl')&&!e.closest('#sh')&&!e.closest('#sh2')&&!e.closest('#stick')){
     lastC=e;if(e.closest('#tvg'))lastTV=e;
     try{e.scrollIntoView({block:(e.closest('#tvg')?'nearest':'center'),inline:'center'})}catch(x){e.scrollIntoView()}
@@ -680,11 +653,11 @@ function focusEl(e){
 }
 var lastTV=null;
 function move(dir){
-  var list=focusables(),cur=curEl();
+  var list=focusables(),cur=document.activeElement;
   if(cur&&cur.closest&&scopeEl()===document){
-    if(dir==='up'&&cur.closest('#tvg')){var vo=$('#vo');if(vo&&vo.getBoundingClientRect().width>0){focusEl(vo);return}}
+    if(dir==='right'&&cur.closest('#tvg')){var vo=$('#vo');if(vo&&vo.getBoundingClientRect().width>0){focusEl(vo);return}}
     if(dir==='down'&&tab==='tv'&&cur.closest('#stick')){var ct=document.querySelector('#tvg .st.cur .go');if(ct){focusEl(ct);return}}
-    if(dir==='down'&&(cur.id==='vo'||cur.id==='vdots')){
+    if(dir==='left'&&cur.id==='vo'){
       var t=document.querySelector('#tvg .st.cur .go')||list.filter(function(e){return e.closest('#tvg')})[0];
       if(t){focusEl(t);return}
     }
@@ -714,16 +687,11 @@ function goBack(e){
   if($('#pl').classList.contains('open')){e.preventDefault();history.back();return}
   if(tab==='tv'){e.preventDefault();var rb=document.querySelector('#stick nav button[data-t=radio]');if(rb){rb.click();rb.focus({preventScroll:true})}return}
 }
-function dbg(t,e){
-  var d=$('#kc');if(!d)return;
-  d.textContent=t+(e&&e.keyCode!==undefined?': '+e.keyCode+(e.key?' ('+e.key+')':''):'')+' · video: '+(vid.paused?'fermo':'in riproduzione')+(document.fullscreenElement||document.webkitFullscreenElement?' · schermo intero':'');
-}
-function onKey(e){
-  if(e.__h)return;e.__h=1;
-  var k=e.keyCode,a=curEl(),typing=(a===qin&&!qin.readOnly);
+document.addEventListener('keydown',function(e){
+  var k=e.keyCode,a=document.activeElement,typing=(a===qin&&!qin.readOnly);
   var dirs={37:'left',38:'up',39:'right',40:'down',50:'up',98:'up',52:'left',100:'left',54:'right',102:'right',56:'down',104:'down'};
   var isNum=(k>=48&&k<=57)||(k>=96&&k<=105);
-  dbg(e.type==='keyup'?'tasto (rilascio)':'tasto',e);
+  $('#kc').textContent='ultimo tasto: '+k+(e.key?' ('+e.key+')':'');
   if(typing&&isNum)return;
   if(dirs[k]){
     var d=dirs[k];
@@ -737,22 +705,14 @@ function onKey(e){
   if(k===13||k===53||k===101){
     if(a===qin){e.preventDefault();if(qin.readOnly)openQ();else qin.blur();return}
     if(a&&a.getAttribute&&a.getAttribute('role')==='button'){e.preventDefault();a.click()}
-    else if(a&&(a.tagName==='BUTTON'||a.tagName==='A')&&(k!==13||a!==document.activeElement)){e.preventDefault();a.click()}
+    else if((k===53||k===101)&&a&&(a.tagName==='BUTTON'||a.tagName==='A')){e.preventDefault();a.click()}
     return;
   }
   if(k===49||k===97){var tb=document.querySelector('#stick nav button.on');if(tb&&scopeEl()===document){e.preventDefault();focusEl(tb)}return}
   if(k===461||k===27||k===10009){goBack(e);return}
   if(k===415){if(cur){pauseVideo();audio.play().catch(fail)}return}
   if(k===19||k===413){audio.pause();vid.pause();return}
-  if(k===405){
-    var st=a&&a.closest?a.closest('.st'):null;
-    if(st&&tab==='radio'){var h=st.querySelector('.heart');if(h)h.click()}
-  }
-}
-var seenDown={};
-window.addEventListener('keydown',function(e){seenDown[e.keyCode]=1;onKey(e)},true);
-document.addEventListener('keydown',function(e){seenDown[e.keyCode]=1;onKey(e)});
-window.addEventListener('keyup',function(e){if(!seenDown[e.keyCode]){onKey(e)}seenDown[e.keyCode]=0},true);
+});
 pfavUpd();
 
 /* scheda Radio TV: dimensione del player in base allo schermo e focus che resta sul canale */
@@ -760,16 +720,18 @@ function layoutTV(){
   if(tab!=='tv')return;
   var z=parseFloat(document.body.style.zoom)||1;
   var stickB=$('#stick').getBoundingClientRect().bottom/z;
-  var rowH=($('#tvg').getBoundingClientRect().height/z)||170;
+  var availH=window.innerHeight/z-stickB-16;
+  var g=$('#tvg');
+  g.style.height=Math.max(220,Math.round(availH))+'px';
   var vb=$('#vbox').getBoundingClientRect().height/z,vi=$('#vid').getBoundingClientRect().height/z;
-  var parts=(vb&&vi&&vb>vi)?(vb-vi):64;
-  var availH=window.innerHeight/z-stickB-parts-rowH-64;
-  var maxW=window.innerWidth/z-48;
-  var vw=Math.max(360,Math.min(maxW,availH*16/9));
+  var parts=(vb&&vi&&vb>vi)?(vb-vi):70;
+  var gW=(g.getBoundingClientRect().width/z)||128;
+  var maxW=window.innerWidth/z-48-gW-16;
+  var vw=Math.max(360,Math.min(maxW,(availH-parts)*16/9));
   $('#vbox').style.width=Math.round(vw)+'px';
   $('#vid').style.height=Math.round(vw*9/16)+'px';
-  var cc=document.querySelector('#tvg .st.cur'),g=$('#tvg');
-  if(cc&&g)g.scrollLeft=Math.max(0,cc.offsetLeft-(g.clientWidth-cc.offsetWidth)/2);
+  var cc=document.querySelector('#tvg .st.cur');
+  if(cc)g.scrollTop=Math.max(0,cc.offsetTop-(g.clientHeight-cc.offsetHeight)/2);
 }
 var _vmsg=vmsg;vmsg=function(t){_vmsg(t);layoutTV()};
 addEventListener('resize',layoutTV);
@@ -777,15 +739,9 @@ var _renderTV=renderTV;
 renderTV=function(){
   var a=document.activeElement,st=a&&a.closest?a.closest('#tvg .st'):null,id=st?st.getAttribute('data-id'):null;
   _renderTV();
-  if(id){var n=document.querySelector('#tvg .st[data-id="'+id+'"] .go');if(n){n.focus({preventScroll:true});setKF(n)}}
+  if(id){var n=document.querySelector('#tvg .st[data-id="'+id+'"] .go');if(n)n.focus({preventScroll:true})}
 };
 
-document.addEventListener('mousedown',function(e){dbg('clic cursore');if(!(e.target.closest&&e.target.closest('button,.st,a')))setKF(null)});
-document.querySelector('#stick nav button[data-t=tv]').click();
-try{window.focus()}catch(e){}
-setTimeout(function(){
-  if(!kfEl){var t0=document.querySelector('#tvg .st.cur .go');if(t0){try{t0.focus({preventScroll:true})}catch(e){}setKF(t0)}}
-},500);
 load();
 </script>
 </body>
