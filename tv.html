@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;padding:0}
 button:focus,.ch:focus{outline:5px solid #fff;outline-offset:3px}
 
 /* intestazione sottile */
-#top{height:64px;display:flex;align-items:center;justify-content:center;background:#1a1c20;border-bottom:1px solid #2c3037}
+#top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px;background:#1a1c20;border-bottom:1px solid #2c3037}
 #top .t{color:#ff9a3c;font-weight:800;font-size:26px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 #top .t small{font-size:15px;text-transform:none;margin-left:6px}
 #cas{display:inline-block;vertical-align:middle;width:50px;height:34px;margin:0 8px}
@@ -33,12 +33,12 @@ button:focus,.ch:focus{outline:5px solid #fff;outline-offset:3px}
 #name{position:absolute;left:18px;top:14px;font-size:26px;font-weight:800;background:rgba(0,0,0,.55);padding:6px 16px;border-radius:12px}
 #msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:24px;color:#ffa66b;padding:0 40px;display:none}
 #msg a{display:inline-block;margin-top:18px;background:#d9480f;color:#fff;font-weight:800;text-decoration:none;padding:16px 30px;border-radius:16px}
-#ctl{position:absolute;right:18px;bottom:18px;display:flex}
-.big{opacity:.5;background:#d9480f;color:#fff;font-weight:800;font-size:26px;height:76px;padding:0 32px;border-radius:20px;margin-left:14px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.6)}
-.big svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.big:focus,.big:hover{opacity:1}
-#fs{width:76px;padding:0;justify-content:center}
-#next svg{margin-left:14px}
+#ctl{display:flex}
+.big{background:#d9480f;color:#fff;font-weight:800;font-size:22px;height:50px;padding:0 24px;border-radius:14px;margin-left:12px;display:flex;align-items:center}
+.big:focus{outline-offset:-3px}
+.big svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#fs{width:56px;padding:0;justify-content:center}
+#next svg{margin-left:10px}
 
 /* schermata d'avvio */
 #start{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#101114;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -60,7 +60,9 @@ button:focus,.ch:focus{outline:5px solid #fff;outline-offset:3px}
   </div>
 </div>
 
-<div id="top"><div class="t"><span>Radio</span><span id="cas"><svg viewBox="0 0 60 40"><rect x="1.5" y="1.5" width="57" height="37" rx="5" fill="#2a2d33" stroke="#f2f2ee" stroke-width="2"/><rect x="7" y="5" width="46" height="13" rx="2" fill="#f2f2ee"/><rect x="11" y="9" width="22" height="2.4" rx="1.2" fill="#d9480f"/><rect x="13" y="22" width="34" height="13" rx="6.5" fill="#101114" stroke="#9a9da5"/><g class="reel" style="transform-origin:22px 28.5px"><circle cx="22" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M22 24v9M18.1 26.2l7.8 4.6M25.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g><g class="reel" style="transform-origin:38px 28.5px"><circle cx="38" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M38 24v9M34.1 26.2l7.8 4.6M41.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g></svg></span><span>Chri Chri</span><small>(web tv version)</small></div></div>
+<div id="top"><div class="t"><span>Radio</span><span id="cas"><svg viewBox="0 0 60 40"><rect x="1.5" y="1.5" width="57" height="37" rx="5" fill="#2a2d33" stroke="#f2f2ee" stroke-width="2"/><rect x="7" y="5" width="46" height="13" rx="2" fill="#f2f2ee"/><rect x="11" y="9" width="22" height="2.4" rx="1.2" fill="#d9480f"/><rect x="13" y="22" width="34" height="13" rx="6.5" fill="#101114" stroke="#9a9da5"/><g class="reel" style="transform-origin:22px 28.5px"><circle cx="22" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M22 24v9M18.1 26.2l7.8 4.6M25.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g><g class="reel" style="transform-origin:38px 28.5px"><circle cx="38" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M38 24v9M34.1 26.2l7.8 4.6M41.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g></svg></span><span>Chri Chri</span><small>(web tv version)</small></div><div id="ctl">
+      <button id="next" class="big" aria-label="Canale successivo">Canale successivo<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button id="fs" class="big" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
 
 <div id="body">
   <div id="list"></div>
@@ -68,10 +70,6 @@ button:focus,.ch:focus{outline:5px solid #fff;outline-offset:3px}
     <video id="vid" playsinline></video>
     <div id="name"></div>
     <div id="msg"></div>
-    <div id="ctl">
-      <button id="next" class="big" aria-label="Canale successivo">Canale successivo<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button id="fs" class="big" aria-label="Schermo intero"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-    </div>
   </div>
 </div>
 
@@ -98,12 +96,23 @@ var TV=[
 function $(s){return document.querySelector(s)}
 var vid=$('#vid'),hls=null,idx=1,started=false;
 
+/* logo: prima cartella "logos" del sito, poi indirizzo del sito ufficiale, poi riquadro colorato */
+function logoOk(im){im.previousSibling.style.visibility='hidden'}
+function logoErr(im){
+  if(im.getAttribute('data-s')==='0'){im.setAttribute('data-s','1');im.referrerPolicy='no-referrer';im.src=im.getAttribute('data-r');}
+  else if(im.parentNode){im.parentNode.removeChild(im)}
+}
 /* elenco canali */
 (function(){
   var h='';
+  /* colori dei marchi: se il logo non carica, resta questo riquadro colorato */
+  var BR={rtl:['#e30613','#fff'],r101:['#111','#ffd60a'],rfr:['#e2001a','#fff'],zeta:['#ffd400','#111'],rds:['#d4002a','#fff'],
+    r105:['#111','#ff2a2a'],virgin:['#e2001a','#fff'],padova:['#0b4ea2','#fff'],norba:['#0a66c2','#fff'],bruno:['#f28c00','#fff'],
+    rmc:['#0a2463','#fff'],dj:['#111','#ffd60a'],rtltraffic:['#e30613','#fff'],ritalia:['#d4002a','#fff'],kisskiss:['#e6007e','#fff'],r24:['#00294d','#fff']};
   TV.forEach(function(t,i){
-    h+='<button class="ch" data-i="'+i+'" aria-label="'+t.n+'"><div class="lt">'+t.l+'</div>'+
-       '<img src="'+t.logo+'" alt="" referrerpolicy="no-referrer" onload="this.previousSibling.style.visibility=\'hidden\'" onerror="this.parentNode.removeChild(this)"></button>';
+    var c=BR[t.id]||['#d9480f','#fff'];
+    h+='<button class="ch" data-i="'+i+'" aria-label="'+t.n+'" style="background:'+c[0]+'"><div class="lt" style="color:'+c[1]+'">'+t.l+'</div>'+
+       '<img data-id="'+t.id+'" data-r="'+t.logo+'" data-s="0" src="logos/'+t.id+'.png" alt="" onload="logoOk(this)" onerror="logoErr(this)"></button>';
   });
   $('#list').innerHTML=h;
 })();
