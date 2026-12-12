@@ -219,9 +219,17 @@ body.tvmode #vt{display:flex;align-items:flex-start;padding-top:0}
 #tvg .st{display:block;width:100%;margin:0 0 12px 0;padding:6px 6px 8px}
 #vbox{margin:0 auto;max-width:none}
 .lt{text-align:center;line-height:1.1;font-weight:800;letter-spacing:.02em}
+#start{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:#101114;display:flex;align-items:center;justify-content:center;text-align:center}
+.stitle{color:#ff9a3c;font-weight:800;font-size:44px;letter-spacing:.04em;margin-bottom:36px}
+.stitle small{font-size:22px}
+#sgo{background:#5b21b6;color:#fff;font-weight:800;font-size:34px;padding:28px 64px;border-radius:24px;border:0}
+#sgo.kf,#sgo:focus{outline:6px solid #fff;outline-offset:6px}
+.ssub{margin-top:28px;color:#9a9da5;font-size:20px}
+#start.gone{display:none}
 </style>
 </head>
 <body>
+<div id="start"><div class="sbox"><div class="stitle">RADIO CHRI CHRI <small>(web tv version)</small></div><button id="sgo">Premi OK per iniziare</button><div class="ssub">Poi parte R101 TV</div></div></div>
 <div id="stick"><div class="hd"><div class="brand">
     <div class="bt"><span>Radio</span><button id="cas" aria-label="Apri il player"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1.5" y="1.5" width="57" height="37" rx="5" fill="#2a2d33" stroke="#f2f2ee" stroke-width="2"/><rect x="7" y="5" width="46" height="13" rx="2" fill="#f2f2ee"/><rect x="11" y="9" width="22" height="2.4" rx="1.2" fill="#d9480f"/><rect x="11" y="13" width="14" height="2" rx="1" fill="#9a9da5"/><rect x="13" y="22" width="34" height="13" rx="6.5" fill="#101114" stroke="#9a9da5"/><g class="reel" style="transform-origin:22px 28.5px"><circle cx="22" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M22 24v9M18.1 26.2l7.8 4.6M25.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g><g class="reel" style="transform-origin:38px 28.5px"><circle cx="38" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M38 24v9M34.1 26.2l7.8 4.6M41.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g></svg></button><span>Chri Chri</span><small>(web tv version)</small></div>
   </div><button id="vm" class="vbtn"></button></div>
@@ -763,6 +771,25 @@ renderTV=function(){
   if(id){var n=document.querySelector('#tvg .st[data-id="'+id+'"] .go');if(n)n.focus({preventScroll:true})}
 };
 
+function startApp(){
+  var st=$('#start');if(st.classList.contains('gone'))return;
+  st.classList.add('gone');
+  try{window.focus()}catch(x){}
+  var tb=document.querySelector('#stick nav button[data-t=tv]');if(tb)tb.click();
+  setTimeout(function(){
+    try{vid.blur()}catch(x){}
+    var c=document.querySelector('#tvg .st.cur .go');
+    if(c){try{c.focus({preventScroll:true})}catch(x){}if(typeof setKF==='function')setKF(c)}
+  },300);
+}
+$('#sgo').onclick=startApp;
+window.addEventListener('keydown',function(e){
+  if($('#start').classList.contains('gone'))return;
+  var k=e.keyCode;
+  if(k===13||k===53||k===101){e.preventDefault();e.stopImmediatePropagation();startApp()}
+  else{e.preventDefault();e.stopImmediatePropagation()}
+},true);
+try{$('#sgo').focus()}catch(x){}
 load();
 </script>
 </body>
