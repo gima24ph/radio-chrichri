@@ -23,7 +23,7 @@ button:focus,.ch:focus{outline:5px solid #fff;outline-offset:3px}
 #body{display:flex;height:calc(100vh - 64px)}
 #list{flex:none;width:96px;overflow-y:auto;overflow-x:hidden;padding:8px 8px 8px 8px;background:#101114}
 #list::-webkit-scrollbar{display:none}
-.ch{display:block;width:80px;height:68px;margin:0 0 8px 0;border-radius:12px;background:#5b21b6;color:#fff;position:relative;overflow:hidden;text-align:center}
+.ch{display:block;width:80px;height:68px;margin:0 0 8px 0;border-radius:12px;background:#d9480f;color:#fff;position:relative;overflow:hidden;text-align:center}
 .ch .lt{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:800;line-height:1.05;font-size:15px;padding:2px}
 .ch img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
 .ch.on{box-shadow:0 0 0 5px #ffd60a}
@@ -32,28 +32,31 @@ button:focus,.ch:focus{outline:5px solid #fff;outline-offset:3px}
 #vid{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
 #name{position:absolute;left:18px;top:14px;font-size:26px;font-weight:800;background:rgba(0,0,0,.55);padding:6px 16px;border-radius:12px}
 #msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:24px;color:#ffa66b;padding:0 40px;display:none}
-#msg a{display:inline-block;margin-top:18px;background:#5b21b6;color:#fff;font-weight:800;text-decoration:none;padding:16px 30px;border-radius:16px}
+#msg a{display:inline-block;margin-top:18px;background:#d9480f;color:#fff;font-weight:800;text-decoration:none;padding:16px 30px;border-radius:16px}
 #ctl{position:absolute;right:18px;bottom:18px;display:flex}
-.big{background:#5b21b6;color:#fff;font-weight:800;font-size:26px;height:76px;padding:0 32px;border-radius:20px;margin-left:14px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.big{opacity:.5;background:#d9480f;color:#fff;font-weight:800;font-size:26px;height:76px;padding:0 32px;border-radius:20px;margin-left:14px;display:flex;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .big svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.big:focus,.big:hover{opacity:1}
 #fs{width:76px;padding:0;justify-content:center}
 #next svg{margin-left:14px}
 
 /* schermata d'avvio */
 #start{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#101114;display:flex;align-items:center;justify-content:center;text-align:center}
 #start.gone{display:none}
+.scas{display:inline-block;vertical-align:middle;margin:0 14px}
+.scas svg{width:110px;height:74px;display:block}
+#start .reel{animation:spin 1.1s linear infinite}
 .stitle{color:#ff9a3c;font-weight:800;font-size:48px;letter-spacing:.04em;margin-bottom:12px;text-transform:uppercase}
 .stitle small{font-size:22px;text-transform:none}
-#sgo{display:inline-block;margin-top:30px;background:#5b21b6;color:#fff;font-weight:800;font-size:44px;padding:34px 80px;border-radius:28px}
+#sgo{display:inline-block;margin-top:30px;background:#d9480f;color:#fff;font-weight:800;font-size:36px;padding:34px 60px;border-radius:28px}
 .ssub{margin-top:26px;color:#9a9da5;font-size:22px}
 </style>
 </head>
 <body>
 <div id="start">
   <div>
-    <div class="stitle">Radio Chri Chri <small>(web tv version)</small></div>
-    <button id="sgo">▶ GUARDA</button>
-    <div class="ssub">Premi OK sul telecomando oppure clicca qui</div>
+    <div class="stitle"><span>Radio</span><span class="scas"><svg viewBox="0 0 60 40"><rect x="1.5" y="1.5" width="57" height="37" rx="5" fill="#2a2d33" stroke="#f2f2ee" stroke-width="2"/><rect x="7" y="5" width="46" height="13" rx="2" fill="#f2f2ee"/><rect x="11" y="9" width="22" height="2.4" rx="1.2" fill="#d9480f"/><rect x="13" y="22" width="34" height="13" rx="6.5" fill="#101114" stroke="#9a9da5"/><g class="reel" style="transform-origin:22px 28.5px"><circle cx="22" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M22 24v9M18.1 26.2l7.8 4.6M25.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g><g class="reel" style="transform-origin:38px 28.5px"><circle cx="38" cy="28.5" r="5.2" fill="#f2f2ee"/><path d="M38 24v9M34.1 26.2l7.8 4.6M41.9 26.2l-7.8 4.6" stroke="#101114" stroke-width="1.4" stroke-linecap="round"/></g></svg></span><span>Chri Chri</span></div>
+    <button id="sgo">Premi OK e poi il tasto 5 per avviare</button>
   </div>
 </div>
 
@@ -176,12 +179,14 @@ try{$('#sgo').focus()}catch(e){}
 /* telecomando: frecce cambiano canale; OK/Invio sui pulsanti; Indietro esce dallo schermo intero */
 window.addEventListener('keydown',function(e){
   var k=e.keyCode;
+  var OK=(k===13||k===53||k===101||k===32);
   if(!started){
-    if(k===13||k===53||k===32){e.preventDefault();startApp()}
+    if(OK){e.preventDefault();startApp()}
     return;
   }
-  if(k===39||k===40||k===427||k===34){e.preventDefault();next();return}
-  if(k===37||k===38||k===428||k===33){e.preventDefault();prev();return}
+  if(k===39||k===40||k===427||k===34||k===54||k===102||k===56||k===104){e.preventDefault();next();return}
+  if(k===37||k===38||k===428||k===33||k===52||k===100||k===50||k===98){e.preventDefault();prev();return}
+  if(k===53||k===101){e.preventDefault();var a=document.activeElement;if(a&&a.click&&a!==document.body)a.click();else next();return}
   if(k===461||k===27||k===10009){if(isFS()){e.preventDefault();toggleFS()}return}
   if(k===415){var p=vid.play();if(p&&p.catch)p.catch(function(){});return}
   if(k===19||k===413){vid.pause();return}
