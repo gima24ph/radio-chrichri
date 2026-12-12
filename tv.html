@@ -218,6 +218,7 @@ body.tvmode #vt{display:flex;align-items:flex-start;padding-top:0}
 #tvg{order:-1;display:block;flex:none;width:128px;overflow-x:hidden;overflow-y:auto;padding:10px 12px 10px 6px}
 #tvg .st{display:block;width:100%;margin:0 0 12px 0;padding:6px 6px 8px}
 #vbox{margin:0 auto;max-width:none}
+.lt{text-align:center;line-height:1.1;font-weight:800;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -466,16 +467,19 @@ const TV=[
  {id:'ritalia',n:'Radio Italia TV',site:'https://www.radioitalia.it/',hls:'https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8'},
  {id:'kisskiss',n:'Radio Kiss Kiss TV',site:'https://www.kisskiss.it/',hls:'https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8'},
  {id:'r24',n:'Radio 24 TV',site:'https://www.radio24.ilsole24ore.com/',hls:'https://ilsole24ore-radiovisual.akamaized.net/hls/live/2035302/persidera/master.m3u8'},
- {id:'rai2',n:'Rai Radio 2 Visual',site:'https://www.raiplaysound.it/radio2',hls:'https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=5674080&output=7&forceUserAgent=rainet/4.0.5'}
 ];
 let urls=LS.get('tvurl',{});
 const tvUrl=t=>urls[t.id]||t.hls;
-const TVLOGO={rtl:'https://i.imgur.com/KdissvS.png',rfr:'https://i.imgur.com/J5N9F7Z.png',zeta:'https://i.imgur.com/0MgCm1n.png',rds:'https://i.imgur.com/TY6FhqI.png',r105:'https://www.105.net/wp-content/uploads/2026/01/Radio_105_logo.png',r101:'https://i.imgur.com/mWeEa9T.png',dj:'https://i.imgur.com/rlaKH6k.png',rtltraffic:'https://i.imgur.com/GH7byqm.jpeg',ritalia:'https://i.imgur.com/4VCEJuJ.png',kisskiss:'https://i.imgur.com/UTStxDW.png',r24:'https://i.imgur.com/NTqrdWW.png',rai2:'https://i.imgur.com/nVBet0h.png',virgin:'https://i.imgur.com/7Im3HI1.png',rmc:'https://i.imgur.com/3TMMXmS.png',bruno:'https://www.radiobruno.it/wp-content/uploads/2023/10/cropped-logo-radiobruno-favicon-512-512-270x270.png',padova:'https://www.radiopadova.com/wp-content/uploads/2025/06/radio-padova-icon-300x300.png',norba:'https://radionorba.it/wp-content/uploads/2021/05/cropped-Logo-radionorba-270x270.png'};
+const TVLOGO={r105:'https://www.105.net/wp-content/uploads/2026/01/Radio_105_logo.png',bruno:'https://www.radiobruno.it/wp-content/uploads/2023/10/cropped-logo-radiobruno-favicon-512-512-270x270.png',padova:'https://www.radiopadova.com/wp-content/uploads/2025/06/radio-padova-icon-300x300.png',norba:'https://radionorba.it/wp-content/uploads/2021/05/cropped-Logo-radionorba-270x270.png'};
+const TVDOM={rtl:'rtl.it',rfr:'radiofreccia.it',zeta:'radiozeta.it',rds:'rds.it',r105:'105.net',r101:'r101.it',dj:'deejay.it',rtltraffic:'rtl.it',ritalia:'radioitalia.it',kisskiss:'kisskiss.it',r24:'radio24.ilsole24ore.com',virgin:'virginradio.it',rmc:'radiomontecarlo.net',bruno:'radiobruno.it',padova:'radiopadova.com',norba:'radionorba.it'};
+function gfav(d){return 'https://www.google.com/s2/favicons?domain='+d+'&sz=128'}
 let curTV=null;
+const TVLABEL={rtl:['RTL<br>102.5',22],rfr:['RADIO<br>FRECCIA',17],zeta:['RADIO<br>ZETA',20],rds:['RDS',34],r105:['105',38],virgin:['VIRGIN',20],padova:['RADIO<br>PADOVA',17],norba:['NORBA',22],bruno:['BRUNO',22],rmc:['RMC',32],r101:['R101',32],dj:['DEE<br>JAY',24],rtltraffic:['RTL<br>TRAFFIC',19],ritalia:['RADIO<br>ITALIA',19],kisskiss:['KISS<br>KISS',24],r24:['RADIO<br>24',22]};
+function tvlab(t){var l=TVLABEL[t.id];return l?'<div class="lt" style="font-size:'+l[1]+'px">'+l[0]+'</div>':esc(t.n[0])}
 function renderTV(){
   $('#tvg').innerHTML=TV.map(t=>{
-    const lg=TVLOGO[t.id];
-    return `<div class="st${curTV&&curTV.id===t.id?' cur':''}" data-id="${t.id}"><div class="go" role="button" tabindex="0"><div class="logo"><span>${esc(t.n[0])}</span>${lg?`<img src="${lg}" loading="lazy" alt="" referrerpolicy="no-referrer" onload="this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()">`:''}</div><div><div class="nm">${esc(t.n)}</div><div class="sub">${tvUrl(t)?'Video in app':'Solo sito'}</div></div></div></div>`;
+    const dm=TVDOM[t.id]||'',lg=TVLOGO[t.id]||(dm?gfav(dm):'');
+    return `<div class="st${curTV&&curTV.id===t.id?' cur':''}" data-id="${t.id}"><div class="go" role="button" tabindex="0"><div class="logo"><span>${tvlab(t)}</span>${lg?`<img src="${lg}" data-d="${dm}" loading="lazy" alt="" referrerpolicy="no-referrer" onload="this.previousElementSibling.style.visibility='hidden'" onerror="var d=this.getAttribute('data-d');if(d&&!this.getAttribute('data-t')){this.setAttribute('data-t','1');this.src='https://www.google.com/s2/favicons?domain='+d+'&amp;sz=128'}else{this.remove()}">`:''}</div><div><div class="nm">${esc(t.n)}</div><div class="sub">${tvUrl(t)?'Video in app':'Solo sito'}</div></div></div></div>`;
   }).join('');
 }
 $('#tvg').onclick=e=>{const el=e.target.closest('.st');if(el)watch(TV.find(x=>x.id===el.dataset.id))};
@@ -640,21 +644,38 @@ function focusables(){
     if(sc===document&&(e.closest('#pl')||e.closest('#sh')||e.closest('#sh2')))return false;
     var r=e.getBoundingClientRect();
     if(!(r.width>0&&r.height>0))return false;
-    if(sc===document&&!e.closest('#stick')&&(r.top+r.bottom)/2<sbB)return false;
+    if(sc===document&&!e.closest('#stick')&&!e.closest('#tvg')&&(r.top+r.bottom)/2<sbB)return false;
     return true;
   });
 }
 function focusEl(e){
   e.focus({preventScroll:true});
   if(!e.closest('#pl')&&!e.closest('#sh')&&!e.closest('#sh2')&&!e.closest('#stick')){
-    lastC=e;if(e.closest('#tvg'))lastTV=e;
-    try{e.scrollIntoView({block:(e.closest('#tvg')?'nearest':'center'),inline:'center'})}catch(x){e.scrollIntoView()}
+    lastC=e;
+    var g=e.closest('#tvg');
+    if(g){
+      lastTV=e;
+      var t=e.closest('.st')||e,top=t.offsetTop,bot=top+t.offsetHeight;
+      if(top<g.scrollTop+10)g.scrollTop=Math.max(0,top-10);
+      else if(bot>g.scrollTop+g.clientHeight-10)g.scrollTop=bot-g.clientHeight+10;
+    }else{
+      try{e.scrollIntoView({block:'center',inline:'center'})}catch(x){e.scrollIntoView()}
+    }
   }
+  if(tab==='tv'&&(window.pageYOffset||document.documentElement.scrollTop))window.scrollTo(0,0);
 }
 var lastTV=null;
 function move(dir){
   var list=focusables(),cur=document.activeElement;
   if(cur&&cur.closest&&scopeEl()===document){
+    if(cur.closest('#tvg')&&(dir==='up'||dir==='down')){
+      var ti=list.filter(function(e){return e.closest('#tvg')}),ci=ti.indexOf(cur);
+      if(ci>=0){
+        var nx=ti[ci+(dir==='down'?1:-1)];
+        if(nx){focusEl(nx);return}
+        if(dir==='down')return;
+      }
+    }
     if(dir==='right'&&cur.closest('#tvg')){var vo=$('#vo');if(vo&&vo.getBoundingClientRect().width>0){focusEl(vo);return}}
     if(dir==='down'&&tab==='tv'&&cur.closest('#stick')){var ct=document.querySelector('#tvg .st.cur .go');if(ct){focusEl(ct);return}}
     if(dir==='left'&&cur.id==='vo'){
